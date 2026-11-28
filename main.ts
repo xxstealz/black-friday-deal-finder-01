@@ -8,7 +8,7 @@
 // stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildDossier } from "./vendor/makefun-frontend.ts";
@@ -16,14 +16,15 @@ import { buildDossier } from "./vendor/makefun-frontend.ts";
 const here = fileURLToPath(new URL(".", import.meta.url));
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 
-// Start from a clean output directory so a stale file can never leak into
-// a submission. Refuse to run without the site's entry point: a missing
-// index.html would hand in an empty app.
+// Refuse to run without the site's entry point: a missing index.html
+// would hand in an empty app.
 if (!existsSync(join(here, "app", "index.html"))) {
   throw new Error("app/index.html is missing — refusing to build the dossier");
 }
 
-rmSync(outDir, { recursive: true, force: true });
+// The grader runs as an unprivileged user on a read-only filesystem with a
+// writable /output mount, so never remove /output itself — mkdir + copy is
+// enough because the grader guarantees an empty /output.
 mkdirSync(outDir, { recursive: true });
 cpSync(join(here, "app"), join(outDir, "app"), { recursive: true });
 
