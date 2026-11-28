@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealHound — Black Friday Deal Finder 2026</title>
+<meta name="description" content="28 real Black Friday 2026 deals, checked 28 Nov 2026 at Amazon, Best Buy, Target and Walmart — with sale price, usual price, discount and an honest verdict on each.">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand-row">
+      <div class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#141a29" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="10.5" cy="10.5" r="6.5"></circle>
+          <line x1="15.5" y1="15.5" x2="21" y2="21"></line>
+          <path d="M8 8.5 L10.5 10.5 L13 8.5"></path>
+        </svg>
+      </div>
+      <div>
+        <h1>Deal<span>Hound</span></h1>
+        <p class="tagline">The Black Friday deal finder that sniffs out the real bargains — and calls out the fake ones.</p>
+      </div>
+    </div>
+    <p class="date-line">Black Friday 2026 · Friday 27 Nov – Cyber Monday 30 Nov · All prices checked <strong>28 Nov 2026</strong> at the stores themselves.</p>
+    <div class="stats">
+      <div class="stat"><b id="stat-deals">28</b><span>verified deals</span></div>
+      <div class="stat"><b>4</b><span>stores checked</span></div>
+      <div class="stat"><b id="stat-maxoff">−68%</b><span>deepest discount</span></div>
+      <div class="stat"><b id="stat-saved">$0</b><span>total savings on this page</span></div>
+    </div>
+  </div>
+  <div class="sale-strip">
+    <div class="wrap">
+      <span><b>Best Buy</b> ends <span class="ends-soon">today, 28 Nov</span></span>
+      <span><b>Target</b> ends 29 Nov</span>
+      <span><b>Walmart</b> ends 29 Nov</span>
+      <span><b>Amazon</b> ends 30 Nov</span>
+    </div>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="wrap">
+    <div class="controls-row">
+      <label class="search">
+        <input id="search" type="search" placeholder="Search deals — try “TV”, “AirPods”, “vacuum”…" aria-label="Search deals">
+        <button type="button" id="search-go">Search</button>
+      </label>
+      <select id="store-filter" aria-label="Filter by store">
+        <option value="All">All stores</option>
+      </select>
+      <select id="discount-filter" aria-label="Filter by minimum discount">
+        <option value="0">Any discount</option>
+        <option value="25">25% off or more</option>
+        <option value="40">40% off or more</option>
+        <option value="50">50% off or more</option>
+        <option value="60">60% off or more</option>
+      </select>
+      <select id="sort" aria-label="Sort deals">
+        <option value="discount">Sort: biggest discount</option>
+        <option value="saving">Sort: biggest saving ($)</option>
+        <option value="price-asc">Sort: lowest price</option>
+        <option value="price-desc">Sort: highest price</option>
+        <option value="name">Sort: A to Z</option>
+      </select>
+    </div>
+    <div class="chips" id="chips"></div>
+    <p class="result-line" id="result-line"></p>
+  </div>
+</div>
+
+<main class="wrap">
+  <div id="main-view">
+    <h2 class="section-title">Top 5 picks — biggest cuts first</h2>
+    <p class="section-sub">Ranked by discount. The Hisense 98-inch TV alone saves $1,700.</p>
+    <div class="picks" id="picks"></div>
+
+    <h2 class="section-title">All Black Friday deals</h2>
+    <p class="section-sub">Every deal shows its sale price, its usual price, the discount, when the sale ends, and when we checked it.</p>
+    <div class="grid" id="grid"></div>
+
+    <section class="method" aria-label="How we check deals">
+      <h2>How we check a deal</h2>
+      <ol>
+        <li><b>Read the store page.</b> Each price was read on 28 Nov 2026 from the store's own product page, its Black Friday sale page, or a deals source that names the store. The source is printed on every card.</li>
+        <li><b>Record both prices.</b> The sale price and the store's usual price, so the discount is computed from the two — never typed in by hand.</li>
+        <li><b>Give an honest verdict.</b> Deep cut (60%+), strong deal (40%+), good deal (25%+), decent saving (15%+), or a small saving you should only take if you need the item anyway.</li>
+        <li><b>Note the catch.</b> Best Buy's “was” price is the store's comparable value, not always a price it sold at. Prices move during the sale — confirm on the store page before buying.</li>
+      </ol>
+      <table class="windows">
+        <thead><tr><th>Store</th><th>Sale window</th></tr></thead>
+        <tbody id="windows-body"></tbody>
+      </table>
+    </section>
+  </div>
+
+  <div id="detail-view" hidden></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>DealHound is an independent roundup and is not affiliated with Amazon, Best Buy, Target, Walmart, or any brand listed here. Store names and product names belong to their owners.</p>
+    <p>Prices were checked 28 Nov 2026 (WIB) and can change or sell out — always confirm the price on the store page before buying.</p>
+    <p>Built 28 Nov 2026 · 28 deals · 4 stores · Black Friday 2026</p>
+  </div>
+</footer>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
